@@ -4,7 +4,7 @@ Turn a photo of any object into a 3D model you can spin, using open models on a 
 
 [![Dragging in a picture of a steam train, waiting for the GPU, then turning the finished 3D model](docs/demo.gif)](docs/demo.mp4)
 
-*A real run, with the wait sped up. It took 1 min 42 s and cost about 4 cents. Click for the [sharper video](docs/demo.mp4).*
+*A real run, with the wait sped up. It took 1 min 42 s and cost about 4 cents, before the GPU got cheaper. Click for the [sharper video](docs/demo.mp4).*
 
 You drop in photos, each one gets its own GPU run, and a few minutes later there is a textured 3D file (GLB) to look at or download. The dashboard sorts what you make into projects you can drag models between, and pointing at a tile spins its model.
 
@@ -18,7 +18,7 @@ Every model shown here was made with Spinnable. The source pictures are samples 
 
 ## What a run costs
 
-Measured on an NVIDIA L40S at $2.15 per hour, billed by [Verda](https://verda.com), in December 2026:
+Measured on an NVIDIA L40S from [Verda](https://verda.com) in December 2026, at its current price of $1.49 per hour:
 
 | | |
 |---|---|
@@ -26,7 +26,7 @@ Measured on an NVIDIA L40S at $2.15 per hour, billed by [Verda](https://verda.co
 | Of that, waiting for a GPU to start | 20 seconds to a few minutes |
 | Loading the model | 20 to 30 seconds |
 | Making the 3D file | about 1 minute |
-| Cost per model | about 4 to 7 cents |
+| Cost per model | about 3 to 5 cents |
 | Cost while idle | GPU time: nothing, it shuts down after every run |
 
 The very first run takes longer because it downloads about 14 GB of model files.

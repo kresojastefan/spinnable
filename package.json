@@ -1,6 +1,6 @@
 {
   "name": "spinnable",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "description": "Turn a photo into a 3D model you can spin, on a GPU you only pay for while it works",
   "private": true,
   "license": "MIT",
