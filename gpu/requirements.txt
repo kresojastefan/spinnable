@@ -1,7 +1,7 @@
 numpy==1.26.4
 pillow==11.3.0
 opencv-python-headless==4.11.0.86
-transformers==4.57.3
+transformers==5.25.0
 huggingface_hub[hf_xet]>=0.34,<1.0
 safetensors
 timm
