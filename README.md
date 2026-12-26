@@ -14,7 +14,7 @@ Open a model to spin it, download it, and see how long it took and what it cost,
 
 ![A model page: the steam train in front of its own name, with its time and cost on the right](docs/model.jpg)
 
-Every model shown here was made with Spinnable. The source pictures are samples from Microsoft's [TRELLIS](https://github.com/microsoft/TRELLIS) (MIT), and the donut is a public domain photo by [Evan-Amos](https://commons.wikimedia.org/wiki/User:Evan-Amos).
+Every model shown here was made with Spinnable. The [source pictures](examples) are samples from Microsoft's [TRELLIS](https://github.com/microsoft/TRELLIS) (MIT), and the donut is a public domain photo by [Evan-Amos](https://commons.wikimedia.org/wiki/User:Evan-Amos).
 
 ## What a run costs
 
@@ -98,7 +98,7 @@ Nothing is charged for GPU time until your first photo.
 npm run dev
 ```
 
-Open http://localhost:3217, drop in a photo and press **Make 3D model**. If the site was already running, restart it first so it picks up the GPU.
+Open http://localhost:3217, drop in a photo and press **Make 3D model**. The [example pictures](examples) are good ones to start with. If the site was already running, restart it first so it picks up the GPU.
 
 `python3 gpu/deploy.py status` shows your balance, and `pause` stops new runs.
 
@@ -160,9 +160,13 @@ npm run build && npm run typecheck && npm test
 
 `npm test` runs the real website against a stand-in GPU, so it needs no keys and costs nothing.
 
+## Contributing
+
+Help is welcome, especially with Modal and your own NVIDIA GPU. Start with the [contributing guide](CONTRIBUTING.md). Found a security problem? [Report it privately](SECURITY.md).
+
 ## Licenses
 
-The code in this repository is under the [MIT license](LICENSE). The models and libraries it downloads have their own terms:
+The code in this repository is under the [MIT license](LICENSE). The [example pictures](examples) are MIT and public domain. The models and libraries it downloads have their own terms:
 
 - [TRELLIS.2](https://github.com/microsoft/TRELLIS.2) and [BiRefNet](https://huggingface.co/ZhengPeng7/BiRefNet): MIT.
 - [DINOv3](https://huggingface.co/facebook/dinov3-vitl16-pretrain-lvd1689m): Meta's own license.

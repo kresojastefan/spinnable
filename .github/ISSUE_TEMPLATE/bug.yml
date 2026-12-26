@@ -1,0 +1,39 @@
+name: Something doesn't work
+description: Report a bug
+labels: [bug]
+body:
+  - type: textarea
+    id: what
+    attributes:
+      label: What happened, and what did you expect?
+      description: Add a screenshot if it helps. Never paste your keys.
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: How can we make it happen again?
+    validations:
+      required: true
+  - type: dropdown
+    id: where
+    attributes:
+      label: Where does it go wrong?
+      options:
+        - The website
+        - Setting up the GPU
+        - Making a model
+        - I'm not sure
+    validations:
+      required: true
+  - type: textarea
+    id: logs
+    attributes:
+      label: Logs
+      description: For GPU problems, run "python3 gpu/deploy.py logs" and paste the last lines.
+      render: text
+  - type: input
+    id: version
+    attributes:
+      label: Version, operating system and browser
+      placeholder: 1.0.1, macOS 26, Chrome
