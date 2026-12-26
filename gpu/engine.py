@@ -116,7 +116,7 @@ class Engine:
 
     def make(self, photo: bytes) -> bytes:
         try:
-            image = Image.open(io.BytesIO(photo))
+            image = Image.open(io.BytesIO(photo), formats=("JPEG", "PNG"))  # the rarer formats have had more security bugs
             image.load()
         except (UnidentifiedImageError, OSError, Image.DecompressionBombError):
             raise BadPhoto("That file isn't a photo we can read. Use a JPG or PNG.")

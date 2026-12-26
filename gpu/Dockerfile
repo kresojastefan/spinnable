@@ -1,10 +1,13 @@
 # Stage 1 compiles the CUDA parts. Stage 2 ships only the results.
 FROM nvidia/cuda:12.4.1-devel-ubuntu22.04 AS build
 RUN apt-get update && apt-get install -y --no-install-recommends \
-      build-essential ca-certificates curl git ninja-build python3-dev python3-pip
+      build-essential ca-certificates curl git ninja-build python3.11-dev python3.11-venv
+# The same Python version as stage 2, or the compiled parts won't load there
+RUN python3.11 -m venv /venv
+ENV PATH=/venv/bin:$PATH
 # Older versions reject packages whose file name uses _ where the request uses -
 RUN python3 -m pip install --no-cache-dir pip==24.3.1
-# Ubuntu's own setuptools is too old to read the names of these packages
+# The setuptools that comes along is too old to read the names of these packages
 RUN pip install --no-cache-dir --upgrade "setuptools>=77,<81" wheel ninja "numpy==1.26.4" \
  && pip install --no-cache-dir torch==2.6.0 torchvision==0.21.0 --index-url https://download.pytorch.org/whl/cu124
 
@@ -27,7 +30,7 @@ RUN GIT_LFS_SKIP_SMUDGE=1 fetch TRELLIS.2 https://github.com/microsoft/TRELLIS.2
  && pip wheel --no-build-isolation --no-deps -w /wheels ./TRELLIS.2/o-voxel
 # The prebuilt flash-attn file has to match how torch was compiled.
 RUN ABI=$(python3 -c 'import torch; print(str(torch.compiled_with_cxx11_abi()).upper())') \
- && curl -fsSL --output-dir /wheels -O "https://github.com/Dao-AILab/flash-attention/releases/download/v2.7.3/flash_attn-2.7.3+cu12torch2.6cxx11abi${ABI}-cp310-cp310-linux_x86_64.whl"
+ && curl -fsSL --output-dir /wheels -O "https://github.com/Dao-AILab/flash-attention/releases/download/v2.7.3/flash_attn-2.7.3+cu12torch2.6cxx11abi${ABI}-cp311-cp311-linux_x86_64.whl"
 
 # Only the results, so they can be cached on their own
 FROM scratch AS parts
@@ -36,7 +39,7 @@ COPY --from=build /root/.flex_gemm /flex_gemm
 COPY --from=build /src/TRELLIS.2/trellis2 /trellis2
 COPY --from=build /src/TRELLIS.2/LICENSE /trellis2/LICENSE
 
-FROM python:3.10-slim-bookworm
+FROM python:3.11-slim-bookworm
 # gcc: one library compiles a small launcher the first time it runs
 RUN apt-get update && apt-get install -y --no-install-recommends gcc libc6-dev libgomp1 && rm -rf /var/lib/apt/lists/*
 RUN python3 -m pip install --no-cache-dir pip==24.3.1
