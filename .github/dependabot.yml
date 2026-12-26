@@ -1,0 +1,18 @@
+# Security fixes arrive on their own. This adds one tidy pull request a month for ordinary updates.
+# The GPU image is left out on purpose: its versions have to match each other exactly.
+version: 2
+updates:
+  - package-ecosystem: npm
+    directory: /
+    schedule:
+      interval: monthly
+    groups:
+      website:
+        patterns: ["*"]
+  - package-ecosystem: github-actions
+    directory: /
+    schedule:
+      interval: monthly
+    groups:
+      actions:
+        patterns: ["*"]
